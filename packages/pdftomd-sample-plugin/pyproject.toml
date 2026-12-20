@@ -1,0 +1,19 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "pdftomd-sample-plugin"
+version = "0.1.0"
+description = "Пример плагина pdftomd: YAML front matter с метаданными PDF"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+dependencies = ["pdftomd"]
+
+# Так pdftomd находит плагин
+[project.entry-points."pdftomd.plugin"]
+sample_plugin = "pdftomd_sample_plugin"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/pdftomd_sample_plugin"]
